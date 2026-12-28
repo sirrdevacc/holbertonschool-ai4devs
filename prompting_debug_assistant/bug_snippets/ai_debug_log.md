@@ -1,85 +1,83 @@
+
 # AI Debugging Log
 
 ## Bug 1 – bug1.py
 
 **AI Diagnosis:**
-The function calculates the correct starting index using `len(items) - n`, but adds 1 when slicing the list. This causes the first requested item to be skipped.
+The function adds 1 to the starting index, causing it to skip the first requested item.
 
 **Suggested Fix:**
 Change `return items[start + 1:]` to `return items[start:]`.
 
 **Alternative Fixes Tested:** None.
 
-**Result:**
-The corrected slice was tested successfully and returned [30, 40, 50] for the input [10, 20, 30, 40, 50] with n = 3.
-
-Example:
-Input: [10, 20, 30, 40, 50], n = 3
-Expected output: [30, 40, 50]
+**Outcome:**
+The function returned `[30, 40, 50]` correctly for the input `[10, 20, 30, 40, 50]` with n = 3.
 
 ---
 
 ## Bug 2 – bug2.py
 
 **AI Diagnosis:**
-The function attempts to divide the total by the number of elements. When the input list is empty, its length is zero, causing a ZeroDivisionError.
+An empty list has a length of zero. Dividing by zero causes a ZeroDivisionError.
 
 **Suggested Fix:**
-Check whether the list is empty before performing the division:
+Check whether the list is empty before calculating the average.
 
-```python
-if not numbers:
-    raise ValueError("Cannot calculate the average of an empty list")
+    def calculate_average(numbers):
+        if not numbers:
+            raise ValueError("Cannot calculate the average of an empty list")
+        total = sum(numbers)
+        count = len(numbers)
+        return total / count
+
+**Alternative Fixes Tested:** None.
+
+**Outcome:**
+The function raised the expected ValueError when given an empty list.
+
 ---
 
 ## Bug 3 – bug3.js
 
 **AI Diagnosis:**
-The discount amount is calculated correctly, but it is added to the original price instead of being subtracted.
+The discount is added to the price instead of being subtracted.
 
 **Suggested Fix:**
-Change `price + discount` to `price - discount`.
+Change `const finalPrice = price + discount;` to `const finalPrice = price - discount;`.
 
 **Alternative Fixes Tested:** None.
 
-**Result:**
-The corrected function was tested successfully and returned 80 for a price of 100 with a 20% discount.
-
-Example:
-Price: 100
-Discount: 20%
-Expected final price: 80
+**Outcome:**
+The function returned 80 for a price of 100 and a 20% discount.
 
 ---
 
 ## Bug 4 – bug4.js
 
 **AI Diagnosis:**
-The total variable is initialized as a string ("0"). JavaScript uses string concatenation instead of numerical addition.
+The total variable is initialized as a string, causing string concatenation instead of numerical addition.
 
 **Suggested Fix:**
 Change `let total = "0";` to `let total = 0;`.
 
 **Alternative Fixes Tested:** None.
 
-**Result:**
-The corrected function was tested successfully and returned 60 for the input [10, 20, 30].
+**Outcome:**
+The function returned 60 for the input `[10, 20, 30]`.
 
 ---
 
 ## Bug 5 – bug5.c
 
 **AI Diagnosis:**
-The multiplication statement inside the square function is missing a semicolon, causing a C syntax error.
+The multiplication statement is missing a semicolon, causing a compilation error.
 
 **Suggested Fix:**
 Change `int result = number * number` to `int result = number * number;`.
 
 **Alternative Fixes Tested:** None.
 
-**Result:**
-The corrected C program compiled successfully using GCC and executed successfully, printing Square: 25.
+**Outcome:**
+The program compiled successfully with GCC and printed `Square: 25`.
 
-Example:
-Input: 5
-Expected output: Square: 25
